@@ -1,0 +1,183 @@
+<style>
+/* ── PUBLIC HEADER ── */
+.main-header {
+    background: #1e3d59;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.main-header .nav-inner {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 62px;
+}
+.main-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+.main-header .logo-icon {
+    width: 34px;
+    height: 34px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.main-header nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.main-header nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background .2s, color .2s;
+}
+.main-header nav a:hover,
+.main-header nav a.active {
+    background: rgba(255,255,255,0.12);
+    color: white;
+}
+.main-header .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.main-header .btn-login {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-size: 14px;
+    font-weight: 500;
+    transition: .2s;
+}
+.main-header .btn-login:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+.main-header .btn-signup {
+     color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-size: 14px;
+    font-weight: 500;
+    transition: .2s;
+}
+.main-header .btn-signup:hover {
+     background: rgba(255,255,255,0.1);
+    color: white;
+}
+.main-header .btn-dashboard {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: .2s;
+}
+.main-header .btn-dashboard:hover {
+    background: rgba(255,255,255,0.25);
+}
+/* Mobile toggle */
+.main-header .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+@media (max-width: 900px) {
+    .main-header nav { display: none; flex-direction: column; position: absolute; top: 62px; left: 0; right: 0; background: #1e3d59; padding: 10px 20px 16px; gap: 2px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .main-header nav.open { display: flex; }
+    .main-header .menu-toggle { display: block; }
+    .main-header .header-right .btn-login,
+    .main-header .header-right .btn-signup { display: none; }
+}
+</style>
+
+<header class="main-header">
+    <div class="nav-inner">
+        <!-- Logo -->
+        <a href="/project-management-system/index.html" class="logo">
+            <img src="/project-management-system/assets/images.jpg" alt="Project Management Solutions Ltd."
+                 style="height:46px; width:auto; display:block; border-radius:8px; background:white; padding:3px;">
+        </a>
+
+        <!-- Nav links -->
+        <nav id="mainNav">
+            <a href="/project-management-system/index.html">Home</a>
+            <a href="/project-management-system/pages/projects.php">Projects</a>
+            <a href="/project-management-system/pages/task-management.php">Tasks</a>
+            <a href="/project-management-system/pages/team-collaboration.php">Team</a>
+            <a href="/project-management-system/pages/analytics.php">Analytics</a>
+            <a href="/project-management-system/pages/about.php">About</a>
+        </nav>
+
+        <!-- Auth buttons -->
+        <div class="header-right">
+            <div id="headerAuthArea">
+                <!-- Filled by JS based on session -->
+                <a href="/project-management-system/pms/auth/login.php" class="btn-login">Login</a>
+                <a href="/project-management-system/pms/auth/register.php" class="btn-signup">Sign Up</a>
+            </div>
+        </div>
+
+        <button class="menu-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
+    </div>
+</header>
+
+<script>
+// Highlight active nav link
+(function() {
+    const path = window.location.pathname;
+    document.querySelectorAll('.main-header nav a').forEach(a => {
+        const href = a.getAttribute('href');
+        if (href && path.endsWith(href.split('/').pop())) {
+            a.classList.add('active');
+        }
+    });
+})();
+
+// Check if user is logged in via PMS session (cookie-based ping)
+(function() {
+    fetch('/project-management-system/pms/api/chat.php?action=unread_count', { credentials: 'include' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+            if (data && typeof data.count !== 'undefined') {
+                // User is logged in — show dashboard button
+                document.getElementById('headerAuthArea').innerHTML = `
+                    <a href="/project-management-system/pms/pages/dashboard.php" class="btn-dashboard">⚡ Dashboard</a>
+                    <a href="/project-management-system/pms/auth/logout.php" class="btn-login">Logout</a>
+                `;
+            }
+        })
+        .catch(() => {});
+})();
+</script>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Project Management System</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="header"></header>
+
+<!-- ================= HERO ================= -->
+<section class="hero container">
+
+    <div class="hero-text">
+        <h1>Work Smarter, Not Harder</h1>
+        <p>
+            Manage projects, track tasks, and collaborate with your team in one powerful system.
+        </p>
+
+        <a class="btn" href="/project-management-system/pms/auth/register.php">Start Free</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="assets/photo-1768293336571-c48f8765a82d.jpg" alt="Dashboard Preview">
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features container">
+
+    <div class="feature-grid">
+
+        <div class="card feature">
+            <img src="assets/photo-1649478680984-01586ce84ac0.jpg" alt="Projects">
+            <h3>Project Management</h3>
+            <p>Create, organize, and control all your projects in one place.</p>
+        </div>
+
+        <div class="card feature">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="Tasks">
+            <h3>Task Tracking</h3>
+            <p>Assign, update, and track tasks in real time with your team.</p>
+        </div>
+
+        <div class="card feature">
+            <img src="assets/photo-1666875753105-c63a6f3bdc86.jpg" alt="Analytics">
+            <h3>Progress Analytics</h3>
+            <p>Monitor performance and project progress with clear insights.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="footer"></footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="js/ui.js"></script>
+
+<script>
+fetch("components/header.html")
+.then(res => res.text())
+.then(data => document.getElementById("header").innerHTML = data);
+
+fetch("components/footer.html")
+.then(res => res.text())
+.then(data => document.getElementById("footer").innerHTML = data);
+</script>
+
+</body>
+</html>

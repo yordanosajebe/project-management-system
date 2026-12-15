@@ -1,0 +1,141 @@
+<style>
+/* ── PUBLIC FOOTER ── */
+.main-footer {
+    background: #1e3d59;        /* matches header exactly */
+    color: rgba(255,255,255,0.7);
+    padding: 56px 0 0;
+    margin-top: 60px;
+}
+.footer-inner {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+.footer-brand .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    text-decoration: none;
+}
+.footer-brand p {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    max-width: 240px;
+}
+.footer-col h4 {
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    margin-bottom: 16px;
+}
+.footer-col a {
+    display: block;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 13.5px;
+    margin-bottom: 9px;
+    transition: color .2s, transform .2s;
+}
+.footer-col a:hover {
+    color: white;
+    transform: translateX(3px);
+}
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding: 18px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.footer-bottom a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color .2s;
+}
+.footer-bottom a:hover { color: white; }
+@media (max-width: 900px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+
+<footer class="main-footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+
+            <!-- Brand -->
+            <div class="footer-brand">
+                <a href="/project-management-system/index.html" class="brand-logo">
+                    <img src="/project-management-system/assets/images.jpg" alt="Project Management Solutions Ltd."
+                         style="height:40px; width:auto; display:block; border-radius:8px; background:white; padding:3px;">
+                </a>
+                <p>A modern project management system to help teams collaborate, track tasks, and deliver projects on time.</p>
+            </div>
+
+            <!-- Product -->
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="/project-management-system/pages/task-management.php">Task Management</a>
+                <a href="/project-management-system/pages/team-collaboration.php">Team Collaboration</a>
+                <a href="/project-management-system/pages/analytics.php">Analytics</a>
+                <a href="/project-management-system/pages/integrations.php">Integrations</a>
+                <a href="/project-management-system/pages/kangan.php">Kanban Board</a>
+            </div>
+
+            <!-- Resources -->
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <a href="/project-management-system/pages/documentation.php">Documentation</a>
+                <a href="/project-management-system/pages/tutorials.php">Tutorials</a>
+                <a href="/project-management-system/pages/api.php">API Reference</a>
+                <a href="/project-management-system/pages/help-center.php">Help Center</a>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/project-management-system/pages/about.php">About Us</a>
+                <a href="/project-management-system/pages/support.php">Support</a>
+                <a href="/project-management-system/pages/email.php">Contact</a>
+            </div>
+
+            <!-- Account -->
+            <div class="footer-col">
+                <h4>Account</h4>
+                <a href="/project-management-system/pms/auth/login.php">Login</a>
+                <a href="/project-management-system/pms/auth/register.php">Sign Up</a>
+                <a href="/project-management-system/pms/auth/forgot_password.php">Forgot Password</a>
+                <a href="/project-management-system/pms/pages/dashboard.php">Dashboard</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 ProManage. All rights reserved.</span>
+            <div style="display:flex; gap:20px;">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+                <a href="https://www.github.com" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </div>
+</footer>
